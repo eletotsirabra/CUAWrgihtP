@@ -1,0 +1,5 @@
+**
+!Dockerfile
+!.dockerignore
+!requirements-linux.lock
+!requirements-research.txt

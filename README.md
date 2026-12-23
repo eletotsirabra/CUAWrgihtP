@@ -1,5 +1,10 @@
 # CUAWright
 
+**Windows 11 · Docker VMM · Qwen3.8-Flash** — [部署与恢复](docs/windows-qwen.md) · [华科数学学院实验](experiments/hust-math/README.md)
+
+This snapshot keeps the Microsoft CUAWright source at commit
+**35dbcf38** and adds a containerized Windows launcher for Webwright.
+
 > **Webwright is now CUAWright.** Alongside browser automation, you can now run
 > desktop tasks in an Ubuntu VM. Use `cuawright web` for browser tasks and
 > `cuawright desktop` for desktop tasks. Existing `webwright` commands and Python

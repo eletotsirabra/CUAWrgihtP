@@ -1,0 +1,15 @@
+# Stacked after base.yaml and model_openai.yaml.
+environment:
+  environment_class: local_workspace
+  browser_mode: local
+  shell: /bin/bash
+  command_timeout_seconds: 240
+agent:
+  require_self_reflection_success: true
+model:
+  model_class: openai
+  model_name: gpt-5.4
+  response_mode: run_command_tool
+  request_timeout_seconds: 120
+  max_output_tokens: 4000
+  attach_observation_screenshot: false

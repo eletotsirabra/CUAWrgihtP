@@ -15,3 +15,31 @@ release/osworld/.scratch/
 release/osworld/dist/
 
 .wheel-env/
+
+# Local Windows deployment and per-run state
+.env
+.env.*
+!.env.example
+/secrets/
+/configs/private*/
+/configs/private.*
+/configs/*.private.*
+/configs/credentials.*
+/configs/secrets.*
+/data/
+/logs/
+/workspace/
+/outputs/
+/docs/BASELINE.json
+/docs/ENVIRONMENT_REPORT.md
+*.pem
+*.key
+*.pfx
+*.p12
+*.bundle
+**/cache_pages/
+**/final_runs/
+**/trajectory.json
+**/raw_responses.jsonl
+**/runtime_errors.jsonl
+**/hust_math_faculty*.json

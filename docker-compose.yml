@@ -1,0 +1,65 @@
+name: cuawright-research-local
+services:
+  agent:
+    image: cuawright-research:local
+    pull_policy: never
+    platform: linux/amd64
+    build:
+      context: .
+      dockerfile: Dockerfile
+    labels:
+      io.cuawright.windows.deployment: "cuawright-e-35dbcf38"
+    init: true
+    user: "10001:10001"
+    working_dir: /app/workspace
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    cpus: 4.0
+    mem_limit: 4g
+    shm_size: 1gb
+    pids_limit: 512
+    # The upstream shell uses WORKSPACE_DIR/.tmp for browser profiles and sockets.
+    tmpfs:
+      - /app/outputs/.tmp:rw,nosuid,nodev,mode=1777,size=512m
+      - /app/workspace/.tmp:rw,nosuid,nodev,mode=1777,size=512m
+    environment:
+      HTTP_PROXY: "${CUA_HTTP_PROXY:-}"
+      HTTPS_PROXY: "${CUA_HTTPS_PROXY:-}"
+      NO_PROXY: "127.0.0.1,localhost,${CUA_NO_PROXY:-}"
+      http_proxy: "${CUA_HTTP_PROXY:-}"
+      https_proxy: "${CUA_HTTPS_PROXY:-}"
+      no_proxy: "127.0.0.1,localhost,${CUA_NO_PROXY:-}"
+    volumes:
+      - type: bind
+        source: ./src
+        target: /app/src
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./scripts
+        target: /app/scripts
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./configs
+        target: /app/configs
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: ./data
+        target: /app/data
+        read_only: true
+        bind: {create_host_path: false}
+      - type: bind
+        source: "./outputs/${CUA_RUN_DIR:-_unassigned}"
+        target: /app/outputs
+        bind: {create_host_path: false}
+      - type: bind
+        source: "./workspace/${CUA_RUN_DIR:-_unassigned}"
+        target: /app/workspace
+        bind: {create_host_path: false}
+      - type: bind
+        source: "./logs/${CUA_RUN_DIR:-_unassigned}"
+        target: /app/logs
+        bind: {create_host_path: false}
